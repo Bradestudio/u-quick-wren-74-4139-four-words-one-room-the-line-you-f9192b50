@@ -7,6 +7,9 @@ no files outside the repository.
 
 import os
 
+# The bounty caps one entry at 140 characters; the line below is 100.
+MAX_LEN = 140
+
 ENTRY = (
     "The surprise party went dead quiet. "
     "'SURPRISE! ...wait, nobody told you? Oh God. Oh God, I'm sorry.'"
@@ -15,7 +18,7 @@ ENTRY = (
 
 def main() -> None:
     text = ENTRY
-    assert 1 <= len(text) <= 140, f"entry length {len(text)} out of gate"
+    assert 1 <= len(text) <= MAX_LEN, f"entry length {len(text)} out of gate"
     assert text.strip(), "entry is only whitespace"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
